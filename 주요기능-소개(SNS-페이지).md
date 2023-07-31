@@ -422,6 +422,36 @@ $('.snsList').on('click', function() {
 		// sns memberInfo
 		snsHeaderVO = snsDAO.memberInfo(memberNumber);
                 req.setAttribute("snsMemberInfo", snsHeaderVO);
+    
+                // sns 게시글 읽기
+                snsPostVO = snsDAO.showSnsPost(Integer.parseInt(req.getParameter("snsNumber")));
+                Gson gson = new Gson();
+                
+                // 좋아요 정보 담을 변수
+                String ifLiked = "";
+      
+                JsonObject liked = new JsonObject();
+                liked.add("list", JsonParser.parseString(gson.toJson(snsPostVO)));
+
+                // 좋아요 확인을 위한 map 생성
+                Map<String, Integer> map = new HashMap<>();
+                map.put("snsNumber", Integer.parseInt(req.getParameter("snsNumber")));
+                map.put("memberNumber", (Integer)session.getAttribute("memberNumber"));
+
+                // 좋아요 누른 게시글인지 확인
+                if(snsDAO.liked(map) != 0) {
+                     ifLiked = "like";
+                }
+
+                liked.addProperty("likeTest", ifLiked);
+                liked.addProperty("channelFileSystemName", reportDAO.profileImg(req.getParameter("memberId")));
+
+                resp.setContentType("application/json; charSet=utf-8");
+
+                PrintWriter out = resp.getWriter();
+                out.print(liked.toString());
+                out.close();
+
 
 ````
 
