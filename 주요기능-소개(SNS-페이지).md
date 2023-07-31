@@ -6,7 +6,7 @@
 
 # 💻 code
 <details>
-<summary>토글 접기/펼치기</summary>
+<summary>SnsMapper.xml</summary>
 <div markdown="">
 
 	<!-- snsHostHeader 부분 -->
@@ -66,4 +66,98 @@
 </div>
 </details>
 
+
+<details>
+<summary>mySns.jsp</summary>
+<div markdown="">
+
+       // SNS계정 정보
+	<div id="main-part">
+		<div class="info-part">
+			<div class="profile-img-wrap">
+				<!-- 프로필 이미지 wrap -->
+				<div class="profile-img-box">
+					<img class="profile-img"
+						src="${pageContext.request.contextPath}/upload/${snsMemberInfo.getChannelFileSystemName()}" />
+				</div>
+				<!-- 프로필 이미지 wrap 끝 -->
+			</div>
+			<div class="info-user">
+				<!-- 멤버 이름  -->
+				<div class="member-name-box">
+				<input type="hidden" id="hostMemberNumber" value="${snsMemberInfo.getMemberNumber()}">
+					<div class="name-follow">
+					
+						<h2 class="info-name">
+							<c:out value="${snsMemberInfo.getChannelName()}"></c:out>
+						</h2>
+						<c:if test="${sessionScope.memberNumber != snsMemberInfo.getMemberNumber()}">
+						  <div class="follow-btn-box">
+						     <c:choose>
+							<c:when test="${ifFollowed eq 'follow'}">
+								<button class="following-btn">
+								팔로잉 
+									<span class="material-symbols-outlined"> check </span>
+								</button>
+							 </c:when>
+							 <c:otherwise>
+							   <button class="follow-btn">팔로우</button>
+							</c:otherwise>
+						     </c:choose>
+						  </div>
+						 </c:if>
+					</div>
+					
+					<c:if test="${sessionScope.memberNumber == snsMemberInfo.getMemberNumber()}">
+					<div class="post-writing-box">
+            		  <a href="/sns/snsWrite.sn">
+            		  	 <button class="sns-writing-btn">SNS 글 작성</button>
+            		  </a>
+            		  <a href="/store/storeWrite.st">
+               			<button class="store-writing-btn">스토어 글 작성</button>
+             		 </a>
+           			</div>
+					
+					
+					
+					<div class="profile-edit-path-box">
+					<%-- <c:if test="${sessionScope.memberNumber == snsMemberInfo.getMemberNumber()}"> --%>
+				
+						<a href="${pageContext.request.contextPath}/member/mypageOk.me">
+							<button class="profile-edit-path-btn">프로필 편집</button>
+						</a>
+						
+					</div>
+					</c:if>
+					
+				</div>
+
+				<div class="member-cnt">
+					<div class="post-cnt-box">
+						게시물 <span class="post-cnt"> <c:out
+								value="${snsMemberInfo.getSnsCount()}"></c:out>
+						</span>
+					</div>
+					<div class="follower-cnt-box">
+						팔로워 <span class="follower-cnt"> <c:out
+								value="${snsMemberInfo.getToCount()}"></c:out>
+						</span>
+					</div>
+					<div class="following-cnt-box">
+						팔로우 <span class="following-cnt"> <c:out
+								value="${snsMemberInfo.getFromCount()}"></c:out>
+						</span>
+					</div>
+				</div>
+				<div class="member-info-msg-box">
+					<!-- @@@@@ 자동 줄바꿈 처리 추가 @@@@@ -->
+					<span> <c:out value="${snsMemberInfo.getChannelComment()}"></c:out>
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+</details>
 
