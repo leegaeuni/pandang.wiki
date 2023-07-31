@@ -9,6 +9,7 @@
 <summary>SnsMapper.xml</summary>
 <div markdown="">
 
+```java
 	<!-- snsHostHeader 부분 -->
 	<select id="memberInfo" resultType="SnsHeaderVO" parameterType="_int">
 		select
