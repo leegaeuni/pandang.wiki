@@ -263,18 +263,6 @@
 <div markdown="">
 
 ````java
-// 이미지 클릭 했을 때 모달 창 띄우기 (SNS 와 스토어 탭의 모달이 구분 되어 있어서 네비 중 선택 되어 있는 카테고리의 모달을 불러오기 위해 CSS 색으로 카테고리 설정)
-$('.snsList').on('click', $('.post-part') ,function(){
-	if($('#store').css('color') ==  'rgb(42, 197, 198)'){
-		 $(".s-post-modal").css("display", "flex");
-
-  		$(".s-modal-background").css("display", "inline-block");
-	} else {
-		$(".modal-box").css("display", "flex");
-
-		$(".modal-background").css("display", "inline-block");
-	}
-});
 
 // 게시글 리스트 반복 생성 js 코드
 function showSnsList(result) {
