@@ -445,3 +445,10 @@ $('.snsList').on('click', function() {
 
 </div>
 </details>
+
+<details>
+<summary>Image</summary>
+<div markdown="">
+  <img width="491" alt="SNS페이지" src="https://github.com/pandang-project/pandang/assets/126428434/ba3c5793-c2bc-4877-920b-e9dd0581ed11">
+</div>
+</details>
