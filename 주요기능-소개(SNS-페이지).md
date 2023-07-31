@@ -8,7 +8,7 @@
 <details>
 <summary>토글 접기/펼치기</summary>
 <div markdown="1">
-```
+<code>
 	<!-- snsHostHeader 부분 -->
 	<select id="memberInfo" resultType="SnsHeaderVO" parameterType="_int">
 		select
@@ -62,6 +62,6 @@
 		ts.store_view_cnt
 		order by ts.store_date desc
 	</select>
-```
+</code>
 </div>
 </details>
