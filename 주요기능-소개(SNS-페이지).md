@@ -8,6 +8,7 @@
 <details>
 <summary>토글 접기/펼치기</summary>
 <div markdown="">
+
 	<!-- snsHostHeader 부분 -->
 	<select id="memberInfo" resultType="SnsHeaderVO" parameterType="_int">
 		select
