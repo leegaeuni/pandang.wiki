@@ -9,32 +9,14 @@
 <div markdown="">
 
 ````java
-        // SNS 게시글 읽기 
-        <select id="showSnsPost" parameterType="map" resultType="SnsPostVO">
-	select ts.sns_number , ts.sns_title , ts.sns_content , sns_date,
-	count(tsl.sns_number) as like_cnt,
-	tc.channel_name ,
-	tcf.channel_file_system_name ,
-	ts.member_number
-	from tbl_sns ts
-	left join tbl_sns_like tsl
-	on ts.sns_number = tsl.sns_number
-	left join tbl_member tm
-	on ts.member_number = tm.member_number
-	left join tbl_channel tc
-	on tm.member_number = tc.member_number
-	left join tbl_channel_file tcf
-	on tc.channel_number = tcf.channel_number
-	where ts.sns_number = #{snsNumber}
-	group by 
-	tc.channel_name ,
-	tcf.channel_file_system_name,
-	ts.sns_number
+        // 게시글 사진 불러오기
+       	<select id="snsFile" parameterType="_int" resultType="string">
+		select sns_file_system_name, sns_number from tbl_sns_file 
+		where sns_number = #{snsNumber}
 	</select>
 
         // SNS 댓글 리스트
-        <select id="snsCommentList" parameterType="map"
-		resultType="SnsCommentVO">
+        <select id="snsCommentList" parameterType="_int" resultType="SnsCommentVO">
 		select ts.sns_number , tsc.sns_comment_number , tsc.sns_comment_content ,
 		tm.member_nickname , tc.channel_name  ,tsc.member_number ,
 		tsc.sns_comment_date,
@@ -137,6 +119,65 @@ function showPostComment(result) {
 </div>
 </details>
 
+<details>
+<summary>SnsCommnetController.java</summary>
+<div markdown="">
+
+````java
+HttpSession session = req.getSession();
+SnsDAO snsDAO = new SnsDAO();
+
+int snsNumber = Integer.parseInt(req.getParameter("snsNumber"));
+
+List<SnsCommentVO> snsComment = snsDAO.snsCommentList(snsNumber);
+
+Gson gson = new Gson();
+
+JsonArray showCommentList = new JsonArray();
+
+    snsComment.stream()
+    .map(gson::toJson)
+    .map(JsonParser::parseString)
+    .forEach(showCommentList::add);
+
+JsonObject result = new JsonObject();
+result.add("list", JsonParser.parseString(showCommentList.toString()));
+
+resp.setContentType("application/json; charSet=utf-8");
+
+PrintWriter out = resp.getWriter();
+out.print(result.toString());
+out.close();
+
+````
+
+</div>
+</details>
+
+<details>
+<summary>SnsFileController.java</summary>
+<div markdown="">
+
+````java
+              SnsDAO snsDAO = new SnsDAO();
+		SnsFileDTO snsFileDTO = new SnsFileDTO();
+		List<String> snsFile = snsDAO.snsFile(Integer.parseInt(req.getParameter("snsNumber")));
+	     
+	      Gson gson = new Gson();
+	    
+	      JsonArray snsFileList = new JsonArray();
+	      
+	    
+	      resp.setContentType("application/json; charSet=utf-8");
+	      
+	      
+	      PrintWriter out = resp.getWriter();
+	      out.print(JsonParser.parseString(gson.toJson(snsFile)));
+	      out.close();
+````
+
+</div>
+</details>
 
 # 📷 View
 <details>
