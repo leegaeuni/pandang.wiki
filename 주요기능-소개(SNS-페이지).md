@@ -24,6 +24,16 @@
 	public List<SnsPostInfoVO> snsPostInfo(Map<String, Integer> pageMap) {
 		return sqlSession.selectList("sns.snsPostInfo", pageMap);
 	}
+
+	// 스토어 게시글 수 토탈
+	public int getStoreTotal(int memberNumber) {
+		return sqlSession.selectOne("sns.getStoreTotal", memberNumber);
+	}
+	
+	// 스토어 게시글 hover시에 보이는 내용
+	public List<SnsStoreVO> storePostInfo(Map<String, Integer> pageMap){
+		return sqlSession.selectList("sns.storePostInfo", pageMap);
+	}
 	
 
 ````
