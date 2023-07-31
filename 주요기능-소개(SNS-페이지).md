@@ -219,11 +219,9 @@
 <div class="modal-box">
   <div class="modal-background"></div>
   <div class="report-path">
-    <!-- @@@@ 신고하기  @@@@@ -->
     <div class="report-msg">
       <h1>신고 사유를 작성해주세요.</h1>
     </div>
-    <form action="" method="post"> 
       <div class="report-content-box">
         <div class="report-title">
           <input type="text" id="reportTitle" placeholder="제목을 입력해주세요."/>
@@ -235,8 +233,6 @@
           <button type="submit">작성 완료</button>
         </div>
       </div>
-    </form> 
-    <!-- @@@@@ 신고하기 영역 끝 @@@@@ -->
   </div>
   <div id="modal">
     <div class="slides-wrap">
@@ -264,14 +260,13 @@
         </div>
         <!-- 프로필 박스 끝 -->
       </div>
-      <!-- @@@@@@ 모달 댓글 영역 @@@@@@ -->
+      <!-- 모달 댓글 영역 -->
       <div class="comment-list">
         <div class="host-comment-content-wrap">
           <span class="host-comment-content"></span>
         </div>
         <div class="comment">
-        </div>	
-        <!-- @@@@@@ 모달 댓글 영역 끝 @@@@@@ -->
+        </div>
       </div>
       <!-- 모달 좋아요, 게시일 -->
       <div class="modal-like-date">
@@ -352,6 +347,100 @@
         </button>
         <span class="modal-btn-list">신고하기</span>
       </div>
+
+````
+</div>
+</details>
+
+<details>
+<summary>mySns.js</summary>
+<div markdown="">
+
+````java
+// 신고하기 기능
+$('.report-btn').on('click', function(){
+	$.ajax({
+		url: '/sns/snsReportOk.sn',
+		type: 'get',
+		data: {
+			reportNumber: snsNumber,
+			reportTitle: $('#reportTitle').val(),
+			reportContent: $('#report-content').val()
+		}
+	});
+});
+
+// 이미지 클릭 했을 때 모달 창 띄우기 (SNS 와 스토어 탭의 모달이 구분 되어 있어서 네비 중 선택 되어 있는 카테고리의 모달을 불러오기 위해 CSS 색으로 카테고리 설정)
+$('.snsList').on('click', $('.post-part') ,function(){
+	if($('#store').css('color') ==  'rgb(42, 197, 198)'){
+		 $(".s-post-modal").css("display", "flex");
+
+  		$(".s-modal-background").css("display", "inline-block");
+	} else {
+		$(".modal-box").css("display", "flex");
+
+		$(".modal-background").css("display", "inline-block");
+	}
+});
+
+// 게시글 리스트 반복 생성 js 코드
+function showSnsList(result) {
+	$(".snsList").html('');
+	if (result.list.length == 0) {
+		$('.snsList').append(`
+			<div>
+				<h1>아직 등록된 게시글이 없습니다!</h1>
+			</div>
+		`);
+	} else {
+		for (let i = 0; i < result.list.length; i++) {
+			if (i % 3 == 0) {
+				$('.snsList').append(`
+					<div class="post-section">
+				`);
+			}
+
+			$('.snsList').append(`
+				<div class="post-part">
+					<input class="snsNumber" type="hidden" value="${result.list[i].snsNumber}"> 
+					<img class="post-image" src="/upload/${result.list[i].snsFileSystemName}" />
+					<div class="post-info">
+						<div class="post-name-box">
+							<span class="post-name"> 
+								${result.list[i].snsTitle}
+							</span>
+						</div>
+						<div class="date-like-wrap">
+							<div class="post-date-box">
+								<span class="post-date"> 
+									${result.list[i].snsDate}
+								</span>
+							</div>
+							<div class="post-like-cnt-box">
+								<span class="heart">♥</span>
+								<span class="like-cnt"> 
+									${result.list[i].likeCnt}
+								</span>
+							</div>
+							<div class="post-view-cnt-box">
+								<span class="material-symbols-outlined"> visibility </span>
+								<span class="view-cnt"> 
+									${result.list[i].snsViewCnt}
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			`);
+
+			if (i % 3 == 2) {
+				$('.snsList').append(`
+					</div>
+				`);
+			}
+		}
+	}
+}
 
 ````
 </div>
