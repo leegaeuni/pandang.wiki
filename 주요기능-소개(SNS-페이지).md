@@ -73,6 +73,7 @@
 <summary>mySns.jsp</summary>
 <div markdown="">
 
+````java
        // SNS계정 정보
 	<div id="main-part">
 		<div class="info-part">
@@ -159,6 +160,7 @@
 			</div>
 		</div>
 	</div>
+````
 
 </div>
 </details>
