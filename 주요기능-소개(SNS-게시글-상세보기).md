@@ -100,7 +100,7 @@ function showPostComment(result) {
 </details>
 
 <details>
-<summary>SnsDAO.xml</summary>
+<summary>SnsDAO.java</summary>
 <div markdown="">
 
 ````java
