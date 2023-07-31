@@ -413,6 +413,7 @@ $('.snsList').on('click', function() {
 <details>
 <summary>SnsOkController.java</summary>
 <div markdown="">
+
 ````java
 		// sns 게시글 전체 조회
 		List<SnsVO> snsVO = snsDAO.selectAll(memberNumber);
@@ -423,5 +424,6 @@ $('.snsList').on('click', function() {
                 req.setAttribute("snsMemberInfo", snsHeaderVO);
 
 ````
+
 </div>
 </details>
