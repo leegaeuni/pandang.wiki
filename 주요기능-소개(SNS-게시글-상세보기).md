@@ -105,8 +105,8 @@ function showPostComment(result) {
 
 ````java
         // sns 댓글 리스트
-	public List<SnsCommentVO> snsCommentList(Map<String, Integer> pageMap){
-		return sqlSession.selectList("sns.snsCommentList", pageMap);
+	public List<SnsCommentVO> snsCommentList(int snsNumber){
+		return sqlSession.selectList("sns.snsCommentList", snsNumber);
 	}
         
         // sns 사진 가져오기
