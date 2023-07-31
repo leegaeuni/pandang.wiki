@@ -5,40 +5,7 @@
 - 게시글 클릭시 해당 게시글 상세보기로 이동
 
 # 💻 code
-<details>
-<summary>SnsDAO.java</summary>
-<div markdown="">
 
-````java
-        // 게시글 전체 조회
-	public List<SnsVO> selectAll(int memberNumber) {
-		return sqlSession.selectList("sns.selectAll", memberNumber);
-	}
-	
-	// SNS 헤더 부분 회원 정보
-	public SnsHeaderVO memberInfo(int memberNumber) {
-		return sqlSession.selectOne("sns.memberInfo", memberNumber);
-	}
-	
-	// 게시글 hover시에 나오는 정보
-	public List<SnsPostInfoVO> snsPostInfo(Map<String, Integer> pageMap) {
-		return sqlSession.selectList("sns.snsPostInfo", pageMap);
-	}
-
-	// 스토어 게시글 수 토탈
-	public int getStoreTotal(int memberNumber) {
-		return sqlSession.selectOne("sns.getStoreTotal", memberNumber);
-	}
-	
-	// 스토어 게시글 hover시에 보이는 내용
-	public List<SnsStoreVO> storePostInfo(Map<String, Integer> pageMap){
-		return sqlSession.selectList("sns.storePostInfo", pageMap);
-	}
-	
-
-````
-</div>
-</details>
 <details>
 <summary>SnsMapper.xml</summary>
 <div markdown="">
@@ -109,6 +76,41 @@
 	</select>
 ````
 
+</div>
+</details>
+
+<details>
+<summary>SnsDAO.java</summary>
+<div markdown="">
+
+````java
+        // 게시글 전체 조회
+	public List<SnsVO> selectAll(int memberNumber) {
+		return sqlSession.selectList("sns.selectAll", memberNumber);
+	}
+	
+	// SNS 헤더 부분 회원 정보
+	public SnsHeaderVO memberInfo(int memberNumber) {
+		return sqlSession.selectOne("sns.memberInfo", memberNumber);
+	}
+	
+	// 게시글 hover시에 나오는 정보
+	public List<SnsPostInfoVO> snsPostInfo(Map<String, Integer> pageMap) {
+		return sqlSession.selectList("sns.snsPostInfo", pageMap);
+	}
+
+	// 스토어 게시글 수 토탈
+	public int getStoreTotal(int memberNumber) {
+		return sqlSession.selectOne("sns.getStoreTotal", memberNumber);
+	}
+	
+	// 스토어 게시글 hover시에 보이는 내용
+	public List<SnsStoreVO> storePostInfo(Map<String, Integer> pageMap){
+		return sqlSession.selectList("sns.storePostInfo", pageMap);
+	}
+	
+
+````
 </div>
 </details>
 
@@ -402,6 +404,23 @@ $('.snsList').on('click', function() {
     });
   }
 });
+
+````
+</div>
+</details>
+
+
+<details>
+<summary>SnsOkController.java</summary>
+<div markdown="">
+````java
+		// sns 게시글 전체 조회
+		List<SnsVO> snsVO = snsDAO.selectAll(memberNumber);
+		req.setAttribute("sns", snsVO);
+
+		// sns memberInfo
+		snsHeaderVO = snsDAO.memberInfo(memberNumber);
+                req.setAttribute("snsMemberInfo", snsHeaderVO);
 
 ````
 </div>
