@@ -74,94 +74,141 @@
 <div markdown="">
 
 ````java
-       // SNS계정 정보
-	<div id="main-part">
-		<div class="info-part">
-			<div class="profile-img-wrap">
-				<!-- 프로필 이미지 wrap -->
-				<div class="profile-img-box">
-					<img class="profile-img"
-						src="${pageContext.request.contextPath}/upload/${snsMemberInfo.getChannelFileSystemName()}" />
-				</div>
-				<!-- 프로필 이미지 wrap 끝 -->
-			</div>
-			<div class="info-user">
-				<!-- 멤버 이름  -->
-				<div class="member-name-box">
-				<input type="hidden" id="hostMemberNumber" value="${snsMemberInfo.getMemberNumber()}">
-					<div class="name-follow">
-					
-						<h2 class="info-name">
-							<c:out value="${snsMemberInfo.getChannelName()}"></c:out>
-						</h2>
-						<c:if test="${sessionScope.memberNumber != snsMemberInfo.getMemberNumber()}">
-						  <div class="follow-btn-box">
-						     <c:choose>
-							<c:when test="${ifFollowed eq 'follow'}">
-								<button class="following-btn">
-								팔로잉 
-									<span class="material-symbols-outlined"> check </span>
-								</button>
-							 </c:when>
-							 <c:otherwise>
-							   <button class="follow-btn">팔로우</button>
-							</c:otherwise>
-						     </c:choose>
-						  </div>
-						 </c:if>
-					</div>
-					
-					<c:if test="${sessionScope.memberNumber == snsMemberInfo.getMemberNumber()}">
-					<div class="post-writing-box">
-            		  <a href="/sns/snsWrite.sn">
-            		  	 <button class="sns-writing-btn">SNS 글 작성</button>
-            		  </a>
-            		  <a href="/store/storeWrite.st">
-               			<button class="store-writing-btn">스토어 글 작성</button>
-             		 </a>
-           			</div>
-					
-					
-					
-					<div class="profile-edit-path-box">
-					<%-- <c:if test="${sessionScope.memberNumber == snsMemberInfo.getMemberNumber()}"> --%>
-				
-						<a href="${pageContext.request.contextPath}/member/mypageOk.me">
-							<button class="profile-edit-path-btn">프로필 편집</button>
-						</a>
-						
-					</div>
-					</c:if>
-					
-				</div>
+       <!-- SNS계정 정보 -->
+<div id="main-part">
+  <div class="info-part">
+    <div class="profile-img-wrap">
+      <!-- 프로필 이미지 wrap -->
+      <div class="profile-img-box">
+        <img class="profile-img"
+          src="${pageContext.request.contextPath}/upload/${snsMemberInfo.getChannelFileSystemName()}" />
+      </div>
+      <!-- 프로필 이미지 wrap 끝 -->
+    </div>
+    <div class="info-user">
+      <!-- 멤버 이름 -->
+      <div class="member-name-box">
+        <input type="hidden" id="hostMemberNumber" value="${snsMemberInfo.getMemberNumber()}">
+        <div class="name-follow">
+          <h2 class="info-name">
+            <c:out value="${snsMemberInfo.getChannelName()}"></c:out>
+          </h2>
+          <c:if test="${sessionScope.memberNumber != snsMemberInfo.getMemberNumber()}">
+            <div class="follow-btn-box">
+              <c:choose>
+                <c:when test="${ifFollowed eq 'follow'}">
+                  <button class="following-btn">
+                    팔로잉
+                    <span class="material-symbols-outlined"> check </span>
+                  </button>
+                </c:when>
+                <c:otherwise>
+                  <button class="follow-btn">팔로우</button>
+                </c:otherwise>
+              </c:choose>
+            </div>
+          </c:if>
+        </div>
+        <c:if test="${sessionScope.memberNumber == snsMemberInfo.getMemberNumber()}">
+          <div class="post-writing-box">
+            <a href="/sns/snsWrite.sn">
+              <button class="sns-writing-btn">SNS 글 작성</button>
+            </a>
+            <a href="/store/storeWrite.st">
+              <button class="store-writing-btn">스토어 글 작성</button>
+            </a>
+          </div>
+          <div class="profile-edit-path-box">
+            <a href="${pageContext.request.contextPath}/member/mypageOk.me">
+              <button class="profile-edit-path-btn">프로필 편집</button>
+            </a>
+          </div>
+        </c:if>
+      </div>
+      <div class="member-cnt">
+        <div class="post-cnt-box">
+          게시물
+          <span class="post-cnt">
+            <c:out value="${snsMemberInfo.getSnsCount()}"></c:out>
+          </span>
+        </div>
+        <div class="follower-cnt-box">
+          팔로워
+          <span class="follower-cnt">
+            <c:out value="${snsMemberInfo.getToCount()}"></c:out>
+          </span>
+        </div>
+        <div class="following-cnt-box">
+          팔로우
+          <span class="following-cnt">
+            <c:out value="${snsMemberInfo.getFromCount()}"></c:out>
+          </span>
+        </div>
+      </div>
+      <div class="member-info-msg-box">
+        <span>
+          <c:out value="${snsMemberInfo.getChannelComment()}"></c:out>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
 
-				<div class="member-cnt">
-					<div class="post-cnt-box">
-						게시물 <span class="post-cnt"> <c:out
-								value="${snsMemberInfo.getSnsCount()}"></c:out>
-						</span>
-					</div>
-					<div class="follower-cnt-box">
-						팔로워 <span class="follower-cnt"> <c:out
-								value="${snsMemberInfo.getToCount()}"></c:out>
-						</span>
-					</div>
-					<div class="following-cnt-box">
-						팔로우 <span class="following-cnt"> <c:out
-								value="${snsMemberInfo.getFromCount()}"></c:out>
-						</span>
-					</div>
-				</div>
-				<div class="member-info-msg-box">
-					<!-- @@@@@ 자동 줄바꿈 처리 추가 @@@@@ -->
-					<span> <c:out value="${snsMemberInfo.getChannelComment()}"></c:out>
-					</span>
-				</div>
-			</div>
-		</div>
-	</div>
+// 게시글 전체 조회
+<section id="post">
+  <ul class="list-box">
+    <li class="slide-part">
+      <div class='snsList'>
+        <input class="realEndPage" type="hidden" value="${realEndPage}">
+        <c:choose>
+          <c:when test="${not empty snsPostInfo}">
+            <c:forEach var="sns" items="${snsPostInfo}" varStatus="loopStatus">
+              <c:if test="${loopStatus.index % 3 == 0}">
+                <div class="post-section"></div>
+              </c:if>
+              <div class="post-part">
+                <input class="snsNumber" type="hidden" value="${sns.getSnsNumber()}">
+                <input class="storeNumber" type="hidden" value="${store.getStoreNumber()}">
+                <img class="post-image" src="/upload/${sns.getSnsFileSystemName()}" />
+                <div class="post-info">
+                  <div class="post-name-box">
+                    <span class="post-name">
+                      <c:out value="${sns.getSnsTitle()}"></c:out>
+                    </span>
+                  </div>
+                  <div class="date-like-wrap">
+                    <div class="post-date-box">
+                      <span class="post-date">
+                        <c:out value="${sns.getSnsDate()}"></c:out>
+                      </span>
+                    </div>
+                    <div class="post-like-cnt-box">
+                      <span class="heart">♥</span>
+                      <span class="like-cnt">
+                        <c:out value="${sns.getLikeCnt()}"></c:out>
+                      </span>
+                    </div>
+                    <div class="post-view-cnt-box">
+                      <span class="material-symbols-outlined">visibility</span>
+                      <span class="view-cnt">
+                        <c:out value="${sns.getSnsViewCnt()}"></c:out>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </c:forEach>
+          </c:when>
+        </c:choose>
+      </div>
+    </li>
+  </ul>
+</section>
+
+
 ````
 
 </div>
 </details>
+
 
