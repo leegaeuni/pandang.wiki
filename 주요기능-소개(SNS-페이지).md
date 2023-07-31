@@ -446,6 +446,8 @@ $('.snsList').on('click', function() {
 </div>
 </details>
 
+
+# 📷 View
 <details>
 <summary>Image</summary>
 <div markdown="">
