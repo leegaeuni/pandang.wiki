@@ -211,4 +211,148 @@
 </div>
 </details>
 
+<details>
+<summary>SNS 게시글 모달 mySns.jsp</summary>
+<div markdown="">
 
+````java
+<div class="modal-box">
+  <div class="modal-background"></div>
+  <div class="report-path">
+    <!-- @@@@ 신고하기  @@@@@ -->
+    <div class="report-msg">
+      <h1>신고 사유를 작성해주세요.</h1>
+    </div>
+    <form action="" method="post"> 
+      <div class="report-content-box">
+        <div class="report-title">
+          <input type="text" id="reportTitle" placeholder="제목을 입력해주세요."/>
+        </div>
+        <div class="report-content">
+          <textarea name="reportContent" id="report-content" placeholder="신고 사유를 500자 이내로 작성해주세요." ></textarea>
+        </div>
+        <div class="report-btn">
+          <button type="submit">작성 완료</button>
+        </div>
+      </div>
+    </form> 
+    <!-- @@@@@ 신고하기 영역 끝 @@@@@ -->
+  </div>
+  <div id="modal">
+    <div class="slides-wrap">
+      <ul class="slide-box">
+      </ul>
+      <div class="btn-box">
+        <!-- 이전 이미지보기와 다음 이미지보기 버튼 -->
+        <button class="post-img-prev">&lt</button>
+        <button class="post-img-next">&gt</button>
+      </div>
+    </div>
+    <!-- 모달 댓글창 영역 -->
+    <div class="comment-container">
+      <!-- 게시글 작성자 프로필 박스 -->
+      <div class="host-profile">
+        <div class="host-profile-img-box">
+          <a href="#"> 
+            <img class="host-profile-img" src="/upload/${snsMemberInfo.getChannelFileSystemName()}" alt="" />
+          </a>
+        </div>
+        <div class="host-name-box">
+          <span class="host-name"> 
+            <c:out value="${snsMemberInfo.getChannelName()}"></c:out>
+          </span>
+        </div>
+        <!-- 프로필 박스 끝 -->
+      </div>
+      <!-- @@@@@@ 모달 댓글 영역 @@@@@@ -->
+      <div class="comment-list">
+        <div class="host-comment-content-wrap">
+          <span class="host-comment-content"></span>
+        </div>
+        <div class="comment">
+        </div>	
+        <!-- @@@@@@ 모달 댓글 영역 끝 @@@@@@ -->
+      </div>
+      <!-- 모달 좋아요, 게시일 -->
+      <div class="modal-like-date">
+        <div class="like-wrap">
+          <img class="before-like-btn" src="https://cdn.loud.kr/prod/LOUD_IMG/designer/new/heart-gray-fill.png" alt="heart" />
+          <!-- 임시 좋아요 수 -->
+          <div class="like-cnt"></div>
+          개
+        </div>
+        <div class="post-date"></div>
+      </div>
+      <div class="mini-post-content">
+        <input class="comment-box" type="text" id= "commentContent" placeholder="댓글을 입력해 주세요" />
+        <input type="hidden" class="memberNumber" value="${sessionScope.memberNumber}" />
+        <button type="submit" class="submit">게시</button>
+      </div>
+    </div>
+  </div>
+  <div id="modal-btn-box-wrap">
+    <!-- @@@@@ 프로필 버튼 @@@@ -->
+    <div class="modal-profile-btn-box">
+      <div class="modal-profile-btn modal-btn-box">
+        <a href="/sns/snsOk.sn?memberNumber=${snsMemberInfo.getMemberNumber()}" class="author-info">
+          <div class="author-img-back"></div>
+          <div class="author-profile">
+            <img class="author-profile-img" src="/upload/${snsMemberInfo.getChannelFileSystemName()}" alt="" />
+          </div>
+        </a>
+        <span class="modal-btn-list">프로필</span>
+      </div>
+    </div>
+    <!-- 팔로우 버튼 -->
+    <c:if test="${sessionScope.memberNumber != snsMemberInfo.getMemberNumber()}">
+      <div class="modal-follow-btn-box modal-btn-box">
+        <input class="memberNumberFrom" type="hidden" value="${sessionScope.memberNumber}">
+        <input class="memberNumberTo" type="hidden" value="${snsMemberInfo.getMemberNumber()}"/>
+        <button type="button" class="modal-follow-btn btn-color" id="modal-btn">
+          <c:choose>
+            <c:when test="${ifFollowed eq 'follow'}">
+              <span class="material-symbols-outlined done">done</span>
+            </c:when>
+            <c:otherwise>
+              <span class="material-symbols-outlined add">add</span> 
+            </c:otherwise>
+          </c:choose>
+        </button>
+        <span class="modal-btn-list">팔로우</span>
+      </div>
+    </c:if>
+    <c:if test="${sessionScope.memberNumber == snsMemberInfo.getMemberNumber()}">
+      <!-- 수정하기 버튼  -->
+      <div class="modal-edit-btn-box modal-btn-box">
+        <form action="/sns/snsWrite.sn" method="post">
+          <input type="hidden" name="snsTitle" class="formSnsTitle">
+          <input type="hidden" name="snsContent" class="formSnsContent">
+          <input type="hidden" name="snsNumber" class="formSnsNumber">
+          <button type="submit" class="modal-edit-btn btn-color" id="modal-btn">
+            <span class="material-symbols-outlined">edit</span>
+          </button>
+        </form>
+        <span class="modal-btn-list">수정하기</span>
+      </div>
+      <!-- 삭제하기 버튼 -->
+      <div class="modal-delete-btn-box modal-btn-box">
+        <a href="/sns/snsOk.sn">
+          <button type="button" class="modal-delete-btn btn-color" id="modal-btn">
+            <span class="material-symbols-outlined">delete</span>
+          </button>
+        </a>
+        <span class="modal-btn-list">삭제하기</span>
+      </div>
+    </c:if>
+    <!-- 신고하기 버튼  -->
+    <c:if test="${sessionScope.memberNumber != snsMemberInfo.getMemberNumber()}">
+      <div class="modal-report-btn-wrap modal-btn-box">
+        <button type="button" class="modal-report-btn report-btn-color" id="modal-btn">
+          <span class="material-symbols-outlined">error</span>
+        </button>
+        <span class="modal-btn-list">신고하기</span>
+      </div>
+
+````
+</div>
+</details>
