@@ -75,10 +75,20 @@
 		tcf.channel_file_system_name 
 	</select>
 
-        <!-- 전체 sns 게시글 수 가져오기 -->
-	<select id="getTotal" parameterType="_int" resultType="_int">
-		select count(sns_number) from tbl_sns ts
-		where member_number = #{memberNumber}
+       	<!-- post hover시에 보이는 정보들 -->
+	<select id="snsPostInfo" resultType="SnsPostInfoVO" parameterType="map">
+          select ts.sns_number, ts.sns_title as snsTitle, ts.sns_date as snsDate, ts.sns_view_cnt as snsViewCnt,
+          count(tsl.sns_number) as likeCnt,
+  	  (select sns_file_system_name  from tbl_sns_file tsf
+  	  where sns_number= ts.sns_number
+  	  limit 0, 1) sns_file_system_name 
+          from tbl_sns ts
+          left join tbl_sns_like tsl
+          on ts.sns_number = tsl.sns_number
+          where ts.member_number = #{memberNumber}
+          group by ts.sns_number, ts.sns_title, ts.sns_date, ts.sns_view_cnt
+          order by ts.sns_number desc
+          limit #{startRow}, #{rowCount}
 	</select>
 
        <!-- sns store탭 게시글 불러오기 -->
