@@ -6,6 +6,293 @@
 
 # 💻 code
 <details>
+<summary>SnsDAO.xml</summary>
+<div markdown="">
+
+````java
+package com.pandang.app.sns.dao;
+
+import java.util.List;
+import java.util.Map;
+
+import org.apache.ibatis.session.SqlSession;
+
+import com.mybatis.config.MyBatisConfig;
+import com.pandang.app.member.vo.MemberVO;
+import com.pandang.app.report.sns.dto.ReportSnsDTO;
+import com.pandang.app.report.store.dto.ReportStoreDTO;
+import com.pandang.app.sns.comment.dto.SnsCommentDTO;
+import com.pandang.app.sns.comment.vo.SnsCommentVO;
+import com.pandang.app.sns.comment.vo.SnsStoreCommentVO;
+import com.pandang.app.sns.dto.SnsDTO;
+import com.pandang.app.sns.vo.SnsFollowVO;
+
+import com.pandang.app.sns.vo.SnsHeaderVO;
+import com.pandang.app.sns.vo.SnsPostInfoVO;
+import com.pandang.app.sns.vo.SnsPostVO;
+import com.pandang.app.sns.vo.SnsStoreVO;
+import com.pandang.app.sns.vo.SnsVO;
+
+public class SnsDAO {
+	public SqlSession sqlSession;
+	
+	public SnsDAO() {
+		sqlSession = MyBatisConfig.getSqlSessionFactory().openSession(true);
+	}
+	
+	// 세션에 있는 프로필 이미지 조회
+	public String sessionProfileImg(int memberNumber) {
+		return sqlSession.selectOne("sns.sessionProfileImg", memberNumber);
+	}
+	
+	// 게시글 전체 조회
+	public List<SnsVO> selectAll(int memberNumber) {
+		return sqlSession.selectList("sns.selectAll", memberNumber);
+	}
+	
+	// SNS 회원 정보
+	public SnsHeaderVO memberInfo(int memberNumber) {
+		return sqlSession.selectOne("sns.memberInfo", memberNumber);
+	}
+	
+	// 게시글 hover시에 나오는 정보
+	public List<SnsPostInfoVO> snsPostInfo(Map<String, Integer> pageMap) {
+		return sqlSession.selectList("sns.snsPostInfo", pageMap);
+	}
+	
+	// sns 댓글 리스트
+	public List<SnsCommentVO> snsCommentList(Map<String, Integer> pageMap){
+		return sqlSession.selectList("sns.snsCommentList", pageMap);
+	}
+	
+	// sns 게시글 토탈
+	public int getTotal(int memberNumber) {
+		return sqlSession.selectOne("sns.getTotal", memberNumber);
+	}
+	
+	// sns 게시글 읽기
+	public SnsPostVO showSnsPost(int snsNumber){
+		return sqlSession.selectOne("sns.showSnsPost", snsNumber);
+	}
+	
+	// sns 조회수 업데이트
+	public void updateSnsViewCnt(int snsNumber) {
+		sqlSession.update("sns.updateSnsViewCnt", snsNumber);
+	}
+	
+	// 스토어 조회수 업데이트
+	public void updateStoreViewCnt(int storeNumber) {
+		sqlSession.update("sns.updateStoreViewCnt", storeNumber);
+	}
+	
+	// 좋아요 확인
+	public int liked(Map<String,Integer> map) {
+		return sqlSession.selectOne("sns.liked", map);
+	}
+	
+	// sns 좋아요 수 업데이트
+	public void updateSnsLikeCnt(SnsDTO snsDTO) {
+		sqlSession.insert("sns.updateSnsLikeCnt", snsDTO);
+	}
+	
+	// sns 좋아요 수 삭제
+	public void deleteSnsLikeCnt(SnsDTO snsDTO) {
+		sqlSession.delete("sns.deleteSnsLikeCnt", snsDTO);
+	}
+	
+	// 팔로우 정보 확인
+	public int followed(Map<String,Integer> map) {
+		return sqlSession.selectOne("sns.followed", map);
+	}
+	
+	// sns 팔로우 업데이트
+	public void updateSnsFollow(SnsFollowVO snsFollowVO) {
+		sqlSession.insert("sns.updateSnsFollow", snsFollowVO);
+	}
+	
+	// sns 팔로우 삭제
+	public void deleteSnsFollow(SnsFollowVO snsFollowVO) {
+		sqlSession.delete("sns.deleteSnsFollow", snsFollowVO);
+	}
+	
+	// sns 게시글 삭제
+	public void deleteSnsPost(int snsNumber) {
+		sqlSession.delete("sns.deleteSnsPost", snsNumber);
+	}
+	
+	// 게시글 삭제를 위한 좋아요 삭제
+	public void deleteSnsLikeFromHost(int snsNumber) {
+		sqlSession.delete("sns.deleteSnsLikeFromHost", snsNumber);
+	}
+	// 게시글 삭제를 위한 사진 삭제
+	public void deleteSnsFileFromHost(int snsNumber) {
+		sqlSession.delete("sns.deleteSnsFileFromHost", snsNumber);
+	}
+	
+	// 게시글 삭제를 위한 댓글 삭제
+	public void deleteSnsCommentFromHost(int snsNumber) {
+		sqlSession.delete("sns.deleteSnsCommentFromHost", snsNumber);
+	}
+	
+	// 게시글 삭제를 위한 신고내역 삭제
+	public void deleteSnsReportFromHost(int snsNumber) {
+		sqlSession.delete("sns.deleteSnsReportFromHost", snsNumber);
+	}
+	
+	// 스토어 게시글 삭제
+	public void deleteStorePost(int storeNumber) {
+		sqlSession.delete("sns.deleteStorePost", storeNumber);
+	}
+	// 게시글 삭제를 위한 좋아요 삭제
+	public void deleteStoreLikeFromHost(int storeNumber) {
+		sqlSession.delete("sns.deleteStoreLikeFromHost", storeNumber);
+	}
+	
+	// 게시글 삭제를 위한 사진 삭제
+	public void deleteStoreFileFromHost(int storeNumber) {
+		sqlSession.delete("sns.deleteStoreFileFromHost", storeNumber);
+	}
+	
+	// 게시글 삭제를 위한 스토어 댓글 삭제
+	public void deleteStoreCommentFromHost(int storeNumber) {
+		sqlSession.delete("sns.deleteStoreCommentFromHost", storeNumber);
+	}
+	
+	// 게시글 삭제를 위한 장바구니 내역 삭제
+	public void deleteStoreBasketFromHost(int storeNumber) {
+		sqlSession.delete("sns.deleteStoreBasketFromHost", storeNumber);
+	}
+	
+	// 게시글 삭제를 위한 구매내역 삭제
+	public void deleteStoreBuyFromHost(int storeNumber) {
+		sqlSession.delete("sns.deleteStoreBuyFromHost", storeNumber);
+	}
+	
+	// 게시글 삭제를 위한 스토어 신고내역 삭제
+	public void deleteStoreReportFromHost(int storeNumber) {
+		sqlSession.delete("sns.deleteStoreReportFromHost", storeNumber);
+	}
+	
+	// sns 댓글 추가
+	public void snsCommentInsert(SnsCommentVO snsCommentVO){
+		sqlSession.insert("sns.snsCommentInsert", snsCommentVO);
+	}
+	
+	// sns 댓글 삭제
+	public void snsCommentDelete(int snsCommentNumber) {
+		sqlSession.delete("sns.snsCommentDelete", snsCommentNumber);
+	}
+
+	// 댓글 수정 
+	public void snsCommentUpdate(SnsCommentDTO snsCommentDTO) {
+		sqlSession.update("sns.snsCommentUpdate", snsCommentDTO);
+	}
+	
+	// sns 사진 가져오기
+	public List<String> snsFile(int snsNumber) {
+		return sqlSession.selectList("sns.snsFile", snsNumber);
+	}
+	
+	// 스토어 사진 가져오기
+	public List<String> storeFile(int storeNumber) {
+		return sqlSession.selectList("sns.storeFile", storeNumber);
+	}
+	
+	// 스토어 게시글 수 토탈
+	public int getStoreTotal(int memberNumber) {
+		return sqlSession.selectOne("sns.getStoreTotal", memberNumber);
+	}
+	
+	// 스토어 게시글 hover시에 보이는 내용
+	public List<SnsStoreVO> storePostInfo(Map<String, Integer> pageMap){
+		return sqlSession.selectList("sns.storePostInfo", pageMap);
+	}
+	
+	// 스토어 게시글 헤더부분 정보
+	public SnsStoreVO showStoreInfo(int storeNumber){
+		return sqlSession.selectOne("sns.showStoreInfo", storeNumber);
+	}
+	
+	// 스토어 게시글 좋아요 수 
+	public int showStoreLikeCnt(int storeNumber) {
+		return sqlSession.selectOne("sns.showStoreLikeCnt", storeNumber);
+	}
+	
+	// 스토어 게시글 댓글 수 
+	public int showStoreCommentCnt(int storeNumber) {
+		return sqlSession.selectOne("sns.showStoreCommentCnt", storeNumber);
+	}
+	
+	// 스토어 게시글 댓글 리스트
+	public List<SnsStoreCommentVO> snsStoreCommentList(Map<String, Integer> pageMap){
+		return sqlSession.selectList("sns.snsStoreCommentList", pageMap);
+	}
+	
+	// 스토어 댓글 추가
+	public void snsStoreCommentInsert(SnsStoreCommentVO snsStoreCommentVO){
+		sqlSession.insert("sns.snsStoreCommentInsert", snsStoreCommentVO);
+	}
+	
+	// 스토어 댓글 삭제
+	public void snsStoreCommentDelete(int storeCommentNumber) {
+		sqlSession.delete("sns.snsStoreCommentDelete", storeCommentNumber);
+	}
+	
+	// 스토어 게시글 수정
+	public void snsStoreCommentUpdate(SnsStoreCommentVO snsStoreCommentVO) {
+		sqlSession.update("sns.snsStoreCommentUpdate", snsStoreCommentVO);
+	}
+	
+	// 스토어 좋아요 업데이트
+	public void updateStoreLikeCnt(SnsStoreVO snsStoreVO) {
+		sqlSession.insert("sns.updateStoreLikeCnt", snsStoreVO);
+	}
+	
+	// 스토어 좋아요 삭제
+	public void deleteStoreLikeCnt(SnsStoreVO snsStoreVO) {
+		sqlSession.delete("sns.deleteStoreLikeCnt", snsStoreVO);
+	}
+	
+	// 스토어 좋아요 확인
+	public int ifLiked(Map<String, Integer> pageMap) {
+		return sqlSession.selectOne("sns.ifLiked", pageMap);
+	}
+	
+	// 게시글 신고
+	public void reportPost(ReportSnsDTO reportSnsDTO){
+		sqlSession.insert("sns.reportPost", reportSnsDTO);
+	}
+	
+	// 게시글 수정
+	public void updatePost(SnsDTO snsDTO) {
+		sqlSession.update("sns.updatePost", snsDTO);
+	}
+	
+	// 스토어 게시글 신고
+	public void reportStorePost(ReportStoreDTO reportStoreDTO){
+		sqlSession.insert("sns.reportStorePost", reportStoreDTO);
+	}
+	
+	// 게시글 작성자 가져오기
+	public MemberVO getSnsWriter(int memberNumber) {
+		return sqlSession.selectOne("member.snsWrite", memberNumber);
+	}
+	
+	// 게시글 업로드
+	public void snsWrite(SnsDTO snsDTO) {
+		sqlSession.insert("sns.snsWrite", snsDTO);
+	}
+	
+	// 게시글 전체 수
+	public int getSequence() {
+		return sqlSession.selectOne("sns.getSequence");
+	}
+}
+
+````
+</div>
+</details>
+<details>
 <summary>SnsMapper.xml</summary>
 <div markdown="">
 
@@ -211,165 +498,12 @@
 </div>
 </details>
 
-<details>
-<summary>SNS 게시글 모달 mySns.jsp</summary>
-<div markdown="">
-
-````java
-<div class="modal-box">
-  <div class="modal-background"></div>
-  <div class="report-path">
-    <div class="report-msg">
-      <h1>신고 사유를 작성해주세요.</h1>
-    </div>
-      <div class="report-content-box">
-        <div class="report-title">
-          <input type="text" id="reportTitle" placeholder="제목을 입력해주세요."/>
-        </div>
-        <div class="report-content">
-          <textarea name="reportContent" id="report-content" placeholder="신고 사유를 500자 이내로 작성해주세요." ></textarea>
-        </div>
-        <div class="report-btn">
-          <button type="submit">작성 완료</button>
-        </div>
-      </div>
-  </div>
-  <div id="modal">
-    <div class="slides-wrap">
-      <ul class="slide-box">
-      </ul>
-      <div class="btn-box">
-        <!-- 이전 이미지보기와 다음 이미지보기 버튼 -->
-        <button class="post-img-prev">&lt</button>
-        <button class="post-img-next">&gt</button>
-      </div>
-    </div>
-    <!-- 모달 댓글창 영역 -->
-    <div class="comment-container">
-      <!-- 게시글 작성자 프로필 박스 -->
-      <div class="host-profile">
-        <div class="host-profile-img-box">
-          <a href="#"> 
-            <img class="host-profile-img" src="/upload/${snsMemberInfo.getChannelFileSystemName()}" alt="" />
-          </a>
-        </div>
-        <div class="host-name-box">
-          <span class="host-name"> 
-            <c:out value="${snsMemberInfo.getChannelName()}"></c:out>
-          </span>
-        </div>
-        <!-- 프로필 박스 끝 -->
-      </div>
-      <!-- 모달 댓글 영역 -->
-      <div class="comment-list">
-        <div class="host-comment-content-wrap">
-          <span class="host-comment-content"></span>
-        </div>
-        <div class="comment">
-        </div>
-      </div>
-      <!-- 모달 좋아요, 게시일 -->
-      <div class="modal-like-date">
-        <div class="like-wrap">
-          <img class="before-like-btn" src="https://cdn.loud.kr/prod/LOUD_IMG/designer/new/heart-gray-fill.png" alt="heart" />
-          <!-- 임시 좋아요 수 -->
-          <div class="like-cnt"></div>
-          개
-        </div>
-        <div class="post-date"></div>
-      </div>
-      <div class="mini-post-content">
-        <input class="comment-box" type="text" id= "commentContent" placeholder="댓글을 입력해 주세요" />
-        <input type="hidden" class="memberNumber" value="${sessionScope.memberNumber}" />
-        <button type="submit" class="submit">게시</button>
-      </div>
-    </div>
-  </div>
-  <div id="modal-btn-box-wrap">
-    <!-- @@@@@ 프로필 버튼 @@@@ -->
-    <div class="modal-profile-btn-box">
-      <div class="modal-profile-btn modal-btn-box">
-        <a href="/sns/snsOk.sn?memberNumber=${snsMemberInfo.getMemberNumber()}" class="author-info">
-          <div class="author-img-back"></div>
-          <div class="author-profile">
-            <img class="author-profile-img" src="/upload/${snsMemberInfo.getChannelFileSystemName()}" alt="" />
-          </div>
-        </a>
-        <span class="modal-btn-list">프로필</span>
-      </div>
-    </div>
-    <!-- 팔로우 버튼 -->
-    <c:if test="${sessionScope.memberNumber != snsMemberInfo.getMemberNumber()}">
-      <div class="modal-follow-btn-box modal-btn-box">
-        <input class="memberNumberFrom" type="hidden" value="${sessionScope.memberNumber}">
-        <input class="memberNumberTo" type="hidden" value="${snsMemberInfo.getMemberNumber()}"/>
-        <button type="button" class="modal-follow-btn btn-color" id="modal-btn">
-          <c:choose>
-            <c:when test="${ifFollowed eq 'follow'}">
-              <span class="material-symbols-outlined done">done</span>
-            </c:when>
-            <c:otherwise>
-              <span class="material-symbols-outlined add">add</span> 
-            </c:otherwise>
-          </c:choose>
-        </button>
-        <span class="modal-btn-list">팔로우</span>
-      </div>
-    </c:if>
-    <c:if test="${sessionScope.memberNumber == snsMemberInfo.getMemberNumber()}">
-      <!-- 수정하기 버튼  -->
-      <div class="modal-edit-btn-box modal-btn-box">
-        <form action="/sns/snsWrite.sn" method="post">
-          <input type="hidden" name="snsTitle" class="formSnsTitle">
-          <input type="hidden" name="snsContent" class="formSnsContent">
-          <input type="hidden" name="snsNumber" class="formSnsNumber">
-          <button type="submit" class="modal-edit-btn btn-color" id="modal-btn">
-            <span class="material-symbols-outlined">edit</span>
-          </button>
-        </form>
-        <span class="modal-btn-list">수정하기</span>
-      </div>
-      <!-- 삭제하기 버튼 -->
-      <div class="modal-delete-btn-box modal-btn-box">
-        <a href="/sns/snsOk.sn">
-          <button type="button" class="modal-delete-btn btn-color" id="modal-btn">
-            <span class="material-symbols-outlined">delete</span>
-          </button>
-        </a>
-        <span class="modal-btn-list">삭제하기</span>
-      </div>
-    </c:if>
-    <!-- 신고하기 버튼  -->
-    <c:if test="${sessionScope.memberNumber != snsMemberInfo.getMemberNumber()}">
-      <div class="modal-report-btn-wrap modal-btn-box">
-        <button type="button" class="modal-report-btn report-btn-color" id="modal-btn">
-          <span class="material-symbols-outlined">error</span>
-        </button>
-        <span class="modal-btn-list">신고하기</span>
-      </div>
-
-````
-</div>
-</details>
 
 <details>
 <summary>mySns.js</summary>
 <div markdown="">
 
 ````java
-// 신고하기 기능
-$('.report-btn').on('click', function(){
-	$.ajax({
-		url: '/sns/snsReportOk.sn',
-		type: 'get',
-		data: {
-			reportNumber: snsNumber,
-			reportTitle: $('#reportTitle').val(),
-			reportContent: $('#report-content').val()
-		}
-	});
-});
-
 // 이미지 클릭 했을 때 모달 창 띄우기 (SNS 와 스토어 탭의 모달이 구분 되어 있어서 네비 중 선택 되어 있는 카테고리의 모달을 불러오기 위해 CSS 색으로 카테고리 설정)
 $('.snsList').on('click', $('.post-part') ,function(){
 	if($('#store').css('color') ==  'rgb(42, 197, 198)'){
@@ -441,6 +575,76 @@ function showSnsList(result) {
 		}
 	}
 }
+
+// 게시글 클릭시 보여지는 정보들 form이 들어가있는 val들은 게시글 수정을 위해 담아두었다. 
+$('.snsList').on('click', function() {
+  if ($('#store').css('color') ==  'rgb(42, 197, 198)') {
+    $.ajax({
+      url: "/sns/snsStoreReadOk.sn",
+      type: 'get',
+      dataType: 'json',
+      data: { storeNumber: storeNumber },
+      success: function(result) {
+        showStorePost(result);
+        showStoreContent(result);
+        showLike(result);
+        $('.formStoreTitle').val(result.list.storeTitle);
+        $('.formStoreContent').val(result.list.storeContent);
+        $('.formStoreNumber').val(storeNumber);
+        $('.formStorePrice').val(result.list.storePrice);
+        $('.hashtagName').val(result.list.hashtagName);
+        $('.hashtagNumber').val(result.list.hashtagNumber);
+      }
+    });
+  
+    $.ajax({
+      url: '/sns/snsStoreFileReadOk.sn',
+      type: 'get',
+      dataType: 'json',
+      data: { storeNumber : storeNumber },
+      success: function(result) {
+        showStoreFile(result);
+      },
+      error: function(a, b, c) {
+        console.log(c);
+      }
+    });
+  } else {
+    currentIdx = 0;
+    $.ajax({
+      url: '/sns/snsReadOk.sn',
+      type: 'get',
+      dataType: 'json',
+      data: {
+        snsNumber: snsNumber,
+        memberNumber: memberNumber,
+      },
+      success: function(result) {
+        showSnsLikeDate(result);
+        showPostContent(result);
+        $('.formSnsTitle').val(result.list.snsTitle);
+        $('.formSnsContent').val(result.list.snsContent);
+        $('.formSnsNumber').val(snsNumber);
+      },
+      error: function(a, b, c) {
+        console.log(c);
+      }
+    });
+  
+    $.ajax({
+      url: '/sns/snsFileReadOk.sn',
+      type: 'get',
+      dataType: 'json',
+      data: { snsNumber: snsNumber },
+      success: function(result) {
+        showSnsFile(result);
+      },
+      error: function(a, b, c) {
+        console.log(c);
+      }
+    });
+  }
+});
 
 ````
 </div>
